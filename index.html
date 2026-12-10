@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070512">
+  <title>শুভ বিবাহবার্ষিকী • Happy Anniversary Mamoni &amp; Bapi</title>
+  <meta name="description" content="Two lights, one Alpona — a starry evening wish crafted with love by Rupu.">
+  <meta property="og:title" content="শুভ বিবাহবার্ষিকী • Happy Anniversary Mamoni &amp; Bapi">
+  <meta property="og:description" content="Two lights, one Alpona — a starry evening wish crafted with love by Rupu.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="শুভ বিবাহবার্ষিকী • Happy Anniversary Mamoni &amp; Bapi">
+  <meta name="twitter:description" content="Two lights, one Alpona — a starry evening wish crafted with love by Rupu.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070512'/%3E%3Cpath d='M32 12c5 10 5 18 0 28-5-10-5-18 0-28z' fill='%23FFD166'/%3E%3Cpath d='M32 40c-9-4-15-11-17-20 8 3 14 10 17 20zm0 0c9-4 15-11 17-20-8 3-14 10-17 20z' fill='%23FF7B54' opacity='.9'/%3E%3Ccircle cx='32' cy='46' r='3' fill='%23FFF8EB'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --indigo: #070512;
+      --plum: #1c0f2e;
+      --gold: #FFD166;
+      --amber: #FF7B54;
+      --sindoor: #E63946;
+      --shiuli: #FFF8EB;
+      --bud-y: 65%;
+      --reveal-top: 43%;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--indigo);
+      color: var(--shiuli);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .controls {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      gap: 10px;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-right: max(14px, env(safe-area-inset-right));
+      pointer-events: none;
+    }
+    .icon-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 209, 102, 0.24);
+      background: rgba(16, 10, 30, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: rgba(255, 248, 235, 0.84);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: opacity 0.55s ease, transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .icon-btn:hover {
+      border-color: rgba(255, 209, 102, 0.55);
+      background: rgba(28, 15, 46, 0.7);
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg { width: 17px; height: 17px; display: block; }
+    .icon-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+    }
+    .icon-btn.is-muted { color: rgba(255, 248, 235, 0.48); }
+
+    #tapPrompt {
+      position: fixed;
+      left: 50%;
+      top: var(--bud-y);
+      transform: translate(-50%, 0);
+      z-index: 10;
+      pointer-events: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.98rem, 3.6vw, 1.15rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 232, 182, 0.88);
+      text-shadow: 0 0 14px rgba(255, 209, 102, 0.35);
+      white-space: nowrap;
+      animation: promptPulse 2.8s ease-in-out infinite;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    #tapPrompt.hidden {
+      opacity: 0;
+      animation: none;
+      transform: translate(-50%, 6px);
+    }
+    @keyframes promptPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.96; }
+    }
+
+    #revealContainer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: var(--reveal-top);
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      gap: clamp(6px, 1.4vh, 14px);
+    }
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .blessing {
+      font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(1.18rem, 4.4vw, 1.65rem);
+      letter-spacing: 0.03em;
+      color: rgba(255, 244, 218, 0.94);
+      text-shadow: 0 0 18px rgba(255, 209, 102, 0.28);
+    }
+    .hero-wish {
+      font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+      font-weight: 400;
+      font-size: clamp(2.55rem, 10.2vw, 4.3rem);
+      line-height: 1.12;
+      padding: 2px 10px 6px;
+      background: linear-gradient(
+        108deg,
+        #ffe7a3 0%,
+        #ffd166 28%,
+        #fff8eb 48%,
+        #ffb36b 68%,
+        #ffd166 100%
+      );
+      background-size: 220% 100%;
+      background-position: 100% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 185, 92, 0.28));
+    }
+    .hero-wish.visible {
+      animation: goldSweep 4.8s ease-in-out 0.35s 1 forwards, goldIdle 9s ease-in-out 5.2s infinite;
+    }
+    @keyframes goldSweep {
+      0% { background-position: 115% 50%; }
+      100% { background-position: -15% 50%; }
+    }
+    @keyframes goldIdle {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .names {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.48rem, 5.6vw, 2.25rem);
+      letter-spacing: 0.08em;
+      color: #FFF4DC;
+      text-shadow: 0 0 22px rgba(255, 209, 102, 0.32);
+      margin-top: clamp(0px, 0.4vh, 4px);
+    }
+    .names::before,
+    .names::after {
+      content: "";
+      width: clamp(18px, 5vw, 36px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.72), transparent);
+    }
+
+    #skyHint {
+      margin-top: clamp(10px, 2.6vh, 24px);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+      letter-spacing: 0.09em;
+      color: rgba(255, 238, 205, 0.72);
+      text-shadow: 0 0 12px rgba(255, 209, 102, 0.22);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+    #skyHint.visible {
+      opacity: 0.78;
+      transform: translateY(0);
+    }
+
+    #signature {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 10px);
+      z-index: 10;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3.8vw, 1.24rem);
+      letter-spacing: 0.05em;
+      color: rgba(255, 240, 212, 0.88);
+      text-shadow: 0 0 14px rgba(255, 160, 88, 0.25);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 1.3s ease, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #signature.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .heart-glow {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8EB 0%, #FFD166 45%, #FF7B54 85%, #E63946 100%);
+      box-shadow: 0 0 10px 2px rgba(255, 145, 84, 0.65);
+      animation: heartbeatGlow 2.4s ease-in-out infinite;
+    }
+    @keyframes heartbeatGlow {
+      0%, 100% { transform: scale(0.9); opacity: 0.7; box-shadow: 0 0 8px 1px rgba(255, 145, 84, 0.5); }
+      35% { transform: scale(1.28); opacity: 1; box-shadow: 0 0 16px 4px rgba(255, 209, 102, 0.85); }
+      55% { transform: scale(1.02); opacity: 0.82; }
+      72% { transform: scale(1.18); opacity: 0.95; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="skyCanvas" aria-label="Animated starry evening sky with golden lotus alpona and floating lanterns"></canvas>
+
+  <div class="controls">
+    <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+      <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>
+      </svg>
+      <svg id="iconSoundOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <line x1="22" y1="9" x2="16" y2="15"/>
+        <line x1="16" y1="9" x2="22" y2="15"/>
+      </svg>
+    </button>
+    <button id="replayBtn" class="icon-btn is-hidden" type="button" aria-label="Replay animation" title="Replay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="tapPrompt">Tap the light</div>
+
+  <div id="revealContainer" aria-live="polite">
+    <div id="lineBlessing" class="reveal-line blessing">শুভ বিবাহবার্ষিকী</div>
+    <div id="lineWish" class="reveal-line hero-wish">Happy Anniversary</div>
+    <div id="lineNames" class="reveal-line names">Mamoni &amp; Bapi</div>
+    <div id="skyHint">Tap anywhere in the sky</div>
+  </div>
+
+  <div id="signature">
+    <span class="heart-glow" aria-hidden="true"></span>
+    <span>With love, Rupu</span>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const PALETTE = {
+      indigo: '#070512',
+      midNight: '#110922',
+      plum: '#1c0f2e',
+      gold: '#FFD166',
+      amber: '#FF7B54',
+      sindoor: '#E63946',
+      shiuli: '#FFF8EB'
+    };
+
+    const TAU = Math.PI * 2;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+    const easeInOutCubic = t => {
+      const x = clamp(t, 0, 1);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+    const subProgress = (t, start, end) => clamp((t - start) / (end - start), 0, 1);
+
+    // --- Zero-file Web Audio Synthesizer (Evening Raga Yaman chimes) ---
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.inputNode = null;
+        this.muted = false;
+        this.timers = [];
+        this.lastSkyIdx = -1;
+        this.skyScale = [261.63, 293.66, 329.63, 392.00, 493.88, 523.25, 587.33, 659.25, 783.99];
+      }
+
+      unlock() {
+        if (this.ctx) {
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        try {
+          const ctx = new AudioCtx();
+          const input = ctx.createGain();
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.value = 3200;
+          lowpass.Q.value = 0.55;
+
+          const delay = ctx.createDelay(1.0);
+          delay.delayTime.value = 0.34;
+          const feedback = ctx.createGain();
+          feedback.gain.value = 0.26;
+          const echoLP = ctx.createBiquadFilter();
+          echoLP.type = 'lowpass';
+          echoLP.frequency.value = 2200;
+
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.ratio.value = 3;
+
+          const master = ctx.createGain();
+          master.gain.value = this.muted ? 0 : 0.78;
+
+          input.connect(lowpass);
+          lowpass.connect(comp);
+          lowpass.connect(delay);
+          delay.connect(echoLP);
+          echoLP.connect(feedback);
+          feedback.connect(delay);
+          echoLP.connect(comp);
+          comp.connect(master);
+          master.connect(ctx.destination);
+
+          this.ctx = ctx;
+          this.inputNode = input;
+          this.masterGain = master;
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      setMuted(muted) {
+        this.muted = muted;
+        if (this.ctx && this.masterGain) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.78, now, 0.04);
+        }
+      }
+
+      cancelScheduled() {
+        while (this.timers.length) {
+          clearTimeout(this.timers.pop());
+        }
+      }
+
+      schedule(delayMs, fn) {
+        const id = setTimeout(() => {
+          const idx = this.timers.indexOf(id);
+          if (idx !== -1) this.timers.splice(idx, 1);
+          fn();
+        }, delayMs);
+        this.timers.push(id);
+      }
+
+      playChime(freq, gain = 0.16, duration = 2.4, delaySec = 0) {
+        if (!this.ctx || !this.inputNode || this.muted) return;
+        const ctx = this.ctx;
+        const start = ctx.currentTime + delaySec;
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.linearRampToValueAtTime(gain, start + 0.015);
+        env.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        env.connect(this.inputNode);
+
+        // Fundamental + soft octave + gentle 3rd harmonic bell shimmer
+        const partials = [
+          { mult: 1, amp: 1.0, detune: -1.8, dur: duration },
+          { mult: 2, amp: 0.24, detune: 1.8, dur: duration * 0.65 },
+          { mult: 3, amp: 0.075, detune: 0, dur: duration * 0.36 }
+        ];
+
+        for (const p of partials) {
+          const osc = ctx.createOscillator();
+          const pGain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq * p.mult, start);
+          if (p.detune) osc.detune.setValueAtTime(p.detune, start);
+          pGain.gain.setValueAtTime(p.amp, start);
+          if (p.dur < duration) {
+            pGain.gain.exponentialRampToValueAtTime(0.001, start + p.dur);
+          }
+          osc.connect(pGain);
+          pGain.connect(env);
+          osc.start(start);
+          osc.stop(start + duration + 0.06);
+        }
+      }
+
+      playAct2Swell() {
+        this.playChime(261.63, 0.14, 2.8, 0.00); // C4
+        this.playChime(392.00, 0.12, 2.9, 0.14); // G4
+        this.playChime(493.88, 0.10, 3.1, 0.30); // B4
+        this.playChime(659.25, 0.055, 2.5, 0.48); // E5 shimmer
+      }
+
+      scheduleAct3Arpeggio() {
+        const notes = [
+          { t: 4600, f: 261.63, g: 0.12, d: 2.6 }, // C4
+          { t: 5020, f: 329.63, g: 0.12, d: 2.6 }, // E4
+          { t: 5450, f: 369.99, g: 0.11, d: 2.5 }, // F#4 (Yaman tivra Ma)
+          { t: 5880, f: 392.00, g: 0.13, d: 2.7 }, // G4
+          { t: 6330, f: 493.88, g: 0.13, d: 2.8 }, // B4
+          { t: 6780, f: 523.25, g: 0.12, d: 2.9 }, // C5
+          { t: 7240, f: 659.25, g: 0.10, d: 3.0 }, // E5
+          { t: 7750, f: 783.99, g: 0.085, d: 3.2 } // G5
+        ];
+        for (const n of notes) {
+          this.schedule(n.t, () => this.playChime(n.f, n.g, n.d));
+        }
+        // Act IV gentle bells
+        this.schedule(8650, () => {
+          this.playChime(523.25, 0.08, 2.8);
+          this.playChime(392.00, 0.06, 2.8, 0.18);
+        });
+        this.schedule(10250, () => {
+          this.playChime(493.88, 0.065, 2.9);
+          this.playChime(659.25, 0.05, 2.8, 0.16);
+        });
+      }
+
+      playSkyTap(normY) {
+        const n = this.skyScale.length;
+        const center = Math.round((1 - clamp(normY, 0, 1)) * (n - 1));
+        const candidates = [];
+        for (let offset = -1; offset <= 1; offset++) {
+          const idx = clamp(center + offset, 0, n - 1);
+          if (idx !== this.lastSkyIdx) candidates.push(idx);
+        }
+        const chosen = candidates.length
+          ? candidates[Math.floor(Math.random() * candidates.length)]
+          : (center + 1) % n;
+        this.lastSkyIdx = chosen;
+        this.playChime(this.skyScale[chosen], 0.13, 2.4);
+        if (Math.random() < 0.45) {
+          const fifthIdx = Math.min(n - 1, chosen + 2);
+          this.playChime(this.skyScale[fifthIdx], 0.045, 2.0, 0.09);
+        }
+      }
+    }
+
+    // --- Canvas & DOM References ---
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    const muteBtn = document.getElementById('muteBtn');
+    const iconSoundOn = document.getElementById('iconSoundOn');
+    const iconSoundOff = document.getElementById('iconSoundOff');
+    const replayBtn = document.getElementById('replayBtn');
+    const tapPrompt = document.getElementById('tapPrompt');
+    const lineBlessing = document.getElementById('lineBlessing');
+    const lineWish = document.getElementById('lineWish');
+    const lineNames = document.getElementById('lineNames');
+    const skyHint = document.getElementById('skyHint');
+    const signature = document.getElementById('signature');
+
+    const sound = new SoundEngine();
+
+    // --- Layout & State ---
+    const layout = { w: 390, h: 844, dpr: 1, budX: 195, budY: 548, lotusX: 195, lotusY: 228, lotusR: 98 };
+    const state = {
+      phase: 'idle', // 'idle' | 'playing'
+      elapsed: 0,
+      ambientTime: 0,
+      lastTime: performance.now(),
+      act4Shown: [false, false, false, false],
+      hintState: 0, // 0 = initial, 1 = visible, 2 = dismissed
+      lastTapKind: 0,
+      lanternTimer: 0,
+      phuljhuriTimer: 0,
+      mergeFlash: 0,
+      trailGold: [],
+      trailAmber: [],
+      stars: [],
+      lanterns: [],
+      sparks: [],
+      hearts: [],
+      shiulis: []
+    };
+
+    function seedStars() {
+      const area = layout.w * layout.h;
+      const count = clamp(Math.round(area / 3600), 85, 140);
+      const tints = ['#FFF8EB', '#FFE9B5', '#FFD98E', '#E8DEFF'];
+      state.stars = [];
+      for (let i = 0; i < count; i++) {
+        state.stars.push({
+          x: Math.random() * layout.w,
+          y: Math.random() * layout.h * 0.92,
+          r: 0.55 + Math.random() * 1.45,
+          baseAlpha: 0.22 + Math.random() * 0.55,
+          speed: 0.7 + Math.random() * 1.9,
+          phase: Math.random() * TAU,
+          tint: tints[i % tints.length]
+        });
+      }
+    }
+
+    function resize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      layout.w = w;
+      layout.h = h;
+      layout.dpr = dpr;
+      layout.budX = w * 0.5;
+      layout.budY = h * 0.65;
+      layout.lotusX = w * 0.5;
+      layout.lotusR = clamp(Math.min(w * 0.25, h * 0.16), 72, 134);
+      layout.lotusY = clamp(h * 0.265, layout.lotusR + 48, h * 0.30);
+
+      const revealTop = Math.round(layout.lotusY + layout.lotusR + clamp(h * 0.032, 16, 30));
+      document.documentElement.style.setProperty('--reveal-top', revealTop + 'px');
+      document.documentElement.style.setProperty('--bud-y', Math.round(layout.budY + 46) + 'px');
+
+      seedStars();
+    }
+
+    // --- Spawners ---
+    function spawnLantern(initialY = null) {
+      const depth = Math.random(); // 0 = far, 1 = near
+      const size = lerp(11, 30, depth);
+      const speed = lerp(13, 34, depth);
+      const x = lerp(layout.w * 0.06, layout.w * 0.94, Math.random());
+      const y = initialY !== null ? initialY : layout.h + size * 2.2;
+      state.lanterns.push({
+        x,
+        baseX: x,
+        y,
+        size,
+        speed,
+        depth,
+        alpha: lerp(0.32, 0.88, depth),
+        swayAmp: lerp(6, 18, depth),
+        swayFreq: 0.45 + Math.random() * 0.55,
+        phase: Math.random() * TAU
+      });
+    }
+
+    function spawnSpark(x, y, vx, vy, life, size, color = PALETTE.gold) {
+      if (state.sparks.length > 260) return;
+      state.sparks.push({ x, y, vx, vy, life, maxLife: life, size, color, twinkle: Math.random() * TAU });
+    }
+
+    function spawnBurst(x, y, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * TAU + Math.random() * 0.4;
+        const sp = 28 + Math.random() * 72;
+        const c = i % 3 === 0 ? PALETTE.shiuli : (i % 2 === 0 ? PALETTE.gold : PALETTE.amber);
+        spawnSpark(x, y, Math.cos(a) * sp, Math.sin(a) * sp - 12, 0.9 + Math.random() * 0.9, 1.3 + Math.random() * 1.8, c);
+      }
+    }
+
+    function spawnHeartConstellation(x, y) {
+      const nodes = [];
+      const count = 14;
+      const scale = clamp(Math.min(layout.w, layout.h) * 0.0052, 1.7, 2.6);
+      for (let i = 0; i < count; i++) {
+        const t = (i / count) * TAU;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        nodes.push({ dx: hx * scale, dy: hy * scale, r: i % 2 === 0 ? 2.2 : 1.5 });
+      }
+      state.hearts.push({ x, y, nodes, age: 0, maxAge: 3.4 });
+      spawnBurst(x, y, 10);
+    }
+
+    function spawnShiuliSwirl(x, y) {
+      const petals = [];
+      const count = 9;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * TAU + (Math.random() - 0.5) * 0.4;
+        const speed = 26 + Math.random() * 44;
+        petals.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 18,
+          rot: Math.random() * TAU,
+          rotVel: (Math.random() - 0.5) * 2.8,
+          scale: 0.72 + Math.random() * 0.55,
+          isWholeFlower: i % 3 === 0
+        });
+      }
+      state.shiulis.push({ petals, age: 0, maxAge: 3.6 });
+    }
+
+    // --- Drawing Helpers ---
+    function drawGlowCircle(x, y, r, innerColor, midColor, outerAlpha = 0) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, innerColor);
+      if (midColor) g.addColorStop(0.36, midColor);
+      g.addColorStop(1, `rgba(255, 160, 80, ${outerAlpha})`);
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, TAU);
+      ctx.fill();
+    }
+
+    function drawBackdrop() {
+      const { w, h } = layout;
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+      skyGrad.addColorStop(0, PALETTE.indigo);
+      skyGrad.addColorStop(0.58, PALETTE.midNight);
+      skyGrad.addColorStop(1, PALETTE.plum);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle distant twilight mist near the bottom edge
+      const mistDrift = Math.sin(state.ambientTime * 0.35) * 18;
+      const mistGrad = ctx.createRadialGradient(w * 0.5 + mistDrift, h * 1.02, 10, w * 0.5, h * 0.98, Math.max(w * 0.75, 280));
+      mistGrad.addColorStop(0, 'rgba(92, 46, 128, 0.28)');
+      mistGrad.addColorStop(0.55, 'rgba(46, 20, 68, 0.14)');
+      mistGrad.addColorStop(1, 'rgba(7, 5, 18, 0)');
+      ctx.fillStyle = mistGrad;
+      ctx.fillRect(0, h * 0.65, w, h * 0.35);
+    }
+
+    function drawStars() {
+      const t = state.ambientTime;
+      const flash = state.mergeFlash;
+      for (const s of state.stars) {
+        const pulse = 0.62 + 0.38 * Math.sin(t * s.speed + s.phase);
+        let boost = 0;
+        if (flash > 0.01) {
+          const dist = Math.hypot(s.x - layout.lotusX, s.y - layout.lotusY);
+          boost = flash * Math.max(0, 1 - dist / (Math.max(layout.w, layout.h) * 0.65)) * 0.55;
+        }
+        ctx.globalAlpha = clamp(s.baseAlpha * pulse + boost, 0.08, 1);
+        ctx.fillStyle = s.tint;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * (1 + boost * 0.5), 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawLanterns() {
+      for (const l of state.lanterns) {
+        const s = l.size;
+        const flicker = 0.9 + 0.1 * Math.sin(state.ambientTime * 6.5 + l.phase);
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.globalAlpha = l.alpha * flicker;
+
+        // Soft outer warm aura
+        drawGlowCircle(0, 0, s * 1.65, 'rgba(255, 178, 92, 0.24)', 'rgba(255, 123, 84, 0.08)', 0);
+
+        // Tapered rounded fanush body
+        const topW = s * 0.58;
+        const botW = s * 0.34;
+        const halfH = s * 0.72;
+        ctx.beginPath();
+        ctx.moveTo(-botW, halfH);
+        ctx.quadraticCurveTo(-topW * 1.15, -halfH * 0.15, -topW * 0.7, -halfH * 0.85);
+        ctx.quadraticCurveTo(0, -halfH * 1.12, topW * 0.7, -halfH * 0.85);
+        ctx.quadraticCurveTo(topW * 1.15, -halfH * 0.15, botW, halfH);
+        ctx.closePath();
+
+        const bodyGrad = ctx.createLinearGradient(0, -halfH, 0, halfH);
+        bodyGrad.addColorStop(0, 'rgba(230, 84, 52, 0.72)');
+        bodyGrad.addColorStop(0.55, 'rgba(255, 152, 74, 0.88)');
+        bodyGrad.addColorStop(1, 'rgba(255, 224, 132, 0.98)');
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 225, 160, 0.35)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        // Inner flame core
+        drawGlowCircle(0, halfH * 0.55, s * 0.28, 'rgba(255, 248, 235, 0.95)', 'rgba(255, 209, 102, 0.45)', 0);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawAct1Bud() {
+      const bob = Math.sin(state.ambientTime * 1.9) * 5;
+      const x = layout.budX;
+      const y = layout.budY + bob;
+
+      // 3 slow staggered concentric ripples
+      for (let i = 0; i < 3; i++) {
+        const p = ((state.ambientTime * 0.34) + i / 3) % 1;
+        const r = lerp(14, 72, p);
+        ctx.strokeStyle = `rgba(255, 209, 102, ${(1 - p) * 0.42})`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, TAU);
+        ctx.stroke();
+      }
+
+      // Warm diya halo
+      drawGlowCircle(x, y, 52, 'rgba(255, 209, 102, 0.42)', 'rgba(255, 123, 84, 0.16)', 0);
+
+      // Teardrop diya-flame silhouette
+      const flicker = 1 + Math.sin(state.ambientTime * 5.2) * 0.05;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(flicker, flicker);
+
+      ctx.beginPath();
+      ctx.moveTo(0, -19);
+      ctx.bezierCurveTo(11, -5, 12, 11, 0, 14);
+      ctx.bezierCurveTo(-12, 11, -11, -5, 0, -19);
+      ctx.closePath();
+      const flameGrad = ctx.createLinearGradient(0, -18, 0, 14);
+      flameGrad.addColorStop(0, PALETTE.shiuli);
+      flameGrad.addColorStop(0.55, PALETTE.gold);
+      flameGrad.addColorStop(1, PALETTE.amber);
+      ctx.fillStyle = flameGrad;
+      ctx.fill();
+
+      // Inner white core
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 3.6, 6.2, 0, 0, TAU);
+      ctx.fillStyle = PALETTE.shiuli;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawOrbRibbon(points, rgbGlow, rgbCore) {
+      if (points.length < 2) return;
+      ctx.lineCap = 'round';
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+        const t = i / (points.length - 1);
+        const alpha = t * t * 0.65;
+        ctx.strokeStyle = `rgba(${rgbGlow}, ${alpha * 0.42})`;
+        ctx.lineWidth = t * 9.5;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(${rgbCore}, ${alpha})`;
+        ctx.lineWidth = t * 2.8;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+      }
+    }
+
+    function drawOrb(x, y, scale, primary, halo) {
+      const r = 10 * scale;
+      drawGlowCircle(x, y, r * 3.6, halo, 'rgba(255, 160, 90, 0.14)', 0);
+      drawGlowCircle(x, y, r * 1.15, PALETTE.shiuli, primary, 0);
+    }
+
+    function getOrbPositions(t) {
+      const riseT = easeInOutCubic(t / 4.5);
+      const baseY = lerp(layout.budY, layout.lotusY, riseT);
+      // Enveloping amplitude: parts from 0, swells mid-flight, converges cleanly to 0 at 4.5s
+      const env = Math.sin(Math.PI * clamp(t / 4.5, 0, 1));
+      const amp = Math.min(layout.w * 0.21, 92) * env;
+      const theta = riseT * Math.PI * 3.5; // 1.75 full interwoven turns
+      const dx = Math.sin(theta) * amp;
+      const depth = Math.cos(theta);
+      const ySwing = Math.sin(theta * 2) * 7 * env;
+
+      return {
+        gold: { x: layout.budX + dx, y: baseY - ySwing, scale: 1 + depth * 0.18 },
+        amber: { x: layout.budX - dx, y: baseY + ySwing, scale: 1 - depth * 0.18 }
+      };
+    }
+
+    function drawLotusPetal(len, width, strokeColor, fillTop, fillBot, prog) {
+      if (prog <= 0.01) return;
+      const l = len * prog;
+      const w = width * (0.4 + 0.6 * prog);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(w, -l * 0.48, 0, -l);
+      ctx.quadraticCurveTo(-w, -l * 0.48, 0, 0);
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(0, 0, 0, -l);
+      grad.addColorStop(0, fillBot);
+      grad.addColorStop(1, fillTop);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Soft outer glow stroke + razor-sharp inner filament
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 3.2;
+      ctx.globalAlpha *= 0.28;
+      ctx.stroke();
+      ctx.globalAlpha /= 0.28;
+
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Delicate Shiuli-white central vein
+      if (prog > 0.35) {
+        ctx.beginPath();
+        ctx.moveTo(0, -l * 0.12);
+        ctx.lineTo(0, -l * 0.78);
+        ctx.strokeStyle = 'rgba(255, 248, 235, 0.52)';
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+    }
+
+    function drawSacredAlpona(t) {
+      if (t < 4.55) return;
+      const cx = layout.lotusX;
+      const cy = layout.lotusY;
+      const R = layout.lotusR;
+
+      const breath = t >= 8.2 ? 1 + Math.sin((t - 8.2) * 1.35) * 0.025 : 1;
+      const rotSlow = Math.max(0, t - 6.0) * 0.06;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(breath, breath);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Ambient celestial aura behind lotus
+      const auraP = easeOutCubic(subProgress(t, 4.6, 7.2));
+      drawGlowCircle(0, 0, R * 1.48, `rgba(255, 209, 102, ${0.22 * auraP})`, `rgba(255, 123, 84, ${0.09 * auraP})`, 0);
+
+      // Expanding convergence halo wave (4.5s -> 5.9s)
+      if (t >= 4.5 && t <= 6.2) {
+        const hp = subProgress(t, 4.5, 6.1);
+        ctx.strokeStyle = `rgba(255, 248, 235, ${(1 - hp) * 0.62})`;
+        ctx.lineWidth = 2.2 * (1 - hp * 0.6);
+        ctx.beginPath();
+        ctx.arc(0, 0, lerp(8, R * 1.85, easeOutCubic(hp)), 0, TAU);
+        ctx.stroke();
+      }
+
+      // 1. Outer Bengali Alpona filigree ring (counter-clockwise)
+      const outerRingP = easeOutCubic(subProgress(t, 6.3, 8.4));
+      if (outerRingP > 0) {
+        ctx.save();
+        ctx.rotate(-rotSlow * 0.75);
+        ctx.globalAlpha = outerRingP * 0.85;
+
+        // Hairline double ring
+        ctx.strokeStyle = 'rgba(255, 248, 235, 0.45)';
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.98, 0, TAU * outerRingP);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.55)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 1.05, 0, TAU * outerRingP);
+        ctx.stroke();
+
+        // 16 Alpona scalloped arches & kolka dots
+        const arches = 16;
+        const archCount = Math.floor(arches * outerRingP);
+        for (let i = 0; i < archCount; i++) {
+          const a0 = (i / arches) * TAU;
+          const a1 = ((i + 1) / arches) * TAU;
+          const mid = (a0 + a1) * 0.5;
+          ctx.beginPath();
+          ctx.arc(Math.cos(mid) * R * 0.98, Math.sin(mid) * R * 0.98, R * 0.11, mid - Math.PI * 0.55, mid + Math.PI * 0.55);
+          ctx.strokeStyle = 'rgba(255, 248, 235, 0.65)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // Tiny Alpona rice-paste dot above each arch
+          ctx.fillStyle = i % 2 === 0 ? PALETTE.shiuli : PALETTE.gold;
+          ctx.beginPath();
+          ctx.arc(Math.cos(mid) * R * 1.13, Math.sin(mid) * R * 1.13, 1.7, 0, TAU);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 2. Scalloped mid Alpona lotus-ring (clockwise)
+      const midRingP = easeOutCubic(subProgress(t, 6.0, 7.9));
+      if (midRingP > 0) {
+        ctx.save();
+        ctx.rotate(rotSlow);
+        ctx.globalAlpha = midRingP * 0.88;
+        const dots = 24;
+        for (let i = 0; i < Math.floor(dots * midRingP); i++) {
+          const a = (i / dots) * TAU;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(230, 57, 70, 0.78)' : 'rgba(255, 248, 235, 0.75)';
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * R * 0.79, Math.sin(a) * R * 0.79, i % 3 === 0 ? 2.1 : 1.4, 0, TAU);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 3. Outer 8-petal lotus (interleaved, 5.6s -> 7.2s)
+      const outerPetalP = easeOutCubic(subProgress(t, 5.6, 7.2));
+      if (outerPetalP > 0) {
+        ctx.save();
+        ctx.rotate(rotSlow * 0.35);
+        for (let i = 0; i < 8; i++) {
+          ctx.save();
+          ctx.rotate((i / 8) * TAU + Math.PI / 8);
+          ctx.globalAlpha = 0.88;
+          drawLotusPetal(
+            R * 0.82,
+            R * 0.25,
+            'rgba(255, 194, 92, 0.92)',
+            'rgba(255, 209, 102, 0.22)',
+            'rgba(255, 123, 84, 0.32)',
+            outerPetalP
+          );
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 4. Inner 8-petal Golden Lotus (4.8s -> 6.4s)
+      const innerPetalP = easeOutCubic(subProgress(t, 4.8, 6.4));
+      if (innerPetalP > 0) {
+        ctx.save();
+        ctx.rotate(-rotSlow * 0.25);
+        for (let i = 0; i < 8; i++) {
+          ctx.save();
+          ctx.rotate((i / 8) * TAU);
+          ctx.globalAlpha = 0.95;
+          drawLotusPetal(
+            R * 0.58,
+            R * 0.21,
+            'rgba(255, 222, 130, 0.98)',
+            'rgba(255, 248, 235, 0.30)',
+            'rgba(230, 57, 70, 0.28)',
+            innerPetalP
+          );
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 5. Sacred Center Bindu + Shiuli Alpona dot halo
+      const coreP = easeOutCubic(subProgress(t, 4.55, 5.4));
+      if (coreP > 0) {
+        drawGlowCircle(0, 0, R * 0.16 * coreP, PALETTE.shiuli, 'rgba(255, 209, 102, 0.8)', 0);
+        ctx.fillStyle = PALETTE.sindoor;
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.2 * coreP, 0, TAU);
+        ctx.fill();
+
+        ctx.fillStyle = PALETTE.shiuli;
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * TAU;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * R * 0.115 * coreP, Math.sin(a) * R * 0.115 * coreP, 1.3, 0, TAU);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawSparks() {
+      for (const sp of state.sparks) {
+        const lifeT = 1 - sp.life / sp.maxLife;
+        const twinkle = 0.6 + 0.4 * Math.sin(state.ambientTime * 11 + sp.twinkle);
+        const alpha = Math.sin(Math.PI * clamp(lifeT, 0, 1)) * twinkle;
+        if (alpha <= 0.02) continue;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawHearts() {
+      for (const h of state.hearts) {
+        const p = h.age / h.maxAge;
+        const expand = easeOutCubic(Math.min(1, p * 3.4));
+        const fade = p < 0.2 ? p / 0.2 : Math.max(0, 1 - (p - 0.2) / 0.8);
+        if (fade <= 0.01) continue;
+
+        ctx.save();
+        ctx.translate(h.x, h.y - p * 22);
+        const pts = h.nodes.map(n => ({ x: n.dx * expand, y: n.dy * expand, r: n.r }));
+
+        // Constellation lines
+        ctx.strokeStyle = `rgba(255, 209, 102, ${fade * 0.52})`;
+        ctx.lineWidth = 1.05;
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.closePath();
+        ctx.stroke();
+
+        // Glowing star nodes
+        for (const pt of pts) {
+          drawGlowCircle(pt.x, pt.y, pt.r * 3.4, `rgba(255, 248, 235, ${fade})`, `rgba(255, 209, 102, ${fade * 0.45})`, 0);
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawShiuliPetals() {
+      for (const sw of state.shiulis) {
+        const p = sw.age / sw.maxAge;
+        const fade = p < 0.14 ? p / 0.14 : Math.max(0, 1 - (p - 0.14) / 0.86);
+        if (fade <= 0.01) continue;
+
+        for (const pt of sw.petals) {
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.rot);
+          ctx.scale(pt.scale, pt.scale);
+          ctx.globalAlpha = fade;
+
+          if (pt.isWholeFlower) {
+            // 6 snowy-white Shiuli petals around warm coral-orange center tube
+            ctx.fillStyle = PALETTE.shiuli;
+            for (let k = 0; k < 6; k++) {
+              ctx.save();
+              ctx.rotate((k / 6) * TAU);
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.quadraticCurveTo(3.2, -5.5, 1.4, -10.5);
+              ctx.quadraticCurveTo(0, -11.5, -1.4, -10.5);
+              ctx.quadraticCurveTo(-3.2, -5.5, 0, 0);
+              ctx.fill();
+              ctx.restore();
+            }
+            ctx.fillStyle = '#E85D2A';
+            ctx.beginPath();
+            ctx.arc(0, 0, 2.7, 0, TAU);
+            ctx.fill();
+            ctx.fillStyle = PALETTE.gold;
+            ctx.beginPath();
+            ctx.arc(0, 0, 1.1, 0, TAU);
+            ctx.fill();
+          } else {
+            // Single white petal with signature coral-orange stem
+            ctx.fillStyle = PALETTE.shiuli;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(4.2, -5.5, 1.8, -11);
+            ctx.quadraticCurveTo(0, -12.4, -1.8, -11);
+            ctx.quadraticCurveTo(-4.2, -5.5, 0, 0);
+            ctx.fill();
+
+            ctx.strokeStyle = '#E85D2A';
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, 3.6);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // --- Timeline & Physics Update ---
+    function update(dt) {
+      state.ambientTime += dt;
+      if (state.mergeFlash > 0) state.mergeFlash = Math.max(0, state.mergeFlash - dt * 0.75);
+
+      // Update floating fanush lanterns
+      for (let i = state.lanterns.length - 1; i >= 0; i--) {
+        const l = state.lanterns[i];
+        l.y -= l.speed * dt;
+        l.x = l.baseX + Math.sin(state.ambientTime * l.swayFreq + l.phase) * l.swayAmp;
+        if (l.y < -l.size * 3) state.lanterns.splice(i, 1);
+      }
+
+      // Update phuljhuri / glitter sparks
+      for (let i = state.sparks.length - 1; i >= 0; i--) {
+        const sp = state.sparks[i];
+        sp.life -= dt;
+        if (sp.life <= 0) {
+          state.sparks.splice(i, 1);
+          continue;
+        }
+        sp.vy += 12 * dt; // slow-motion golden rain gravity
+        sp.vx *= 0.992;
+        sp.x += sp.vx * dt + Math.sin(state.ambientTime * 3 + sp.twinkle) * 5 * dt;
+        sp.y += sp.vy * dt;
+      }
+
+      // Update Act V heart constellations
+      for (let i = state.hearts.length - 1; i >= 0; i--) {
+        state.hearts[i].age += dt;
+        if (state.hearts[i].age >= state.hearts[i].maxAge) state.hearts.splice(i, 1);
+      }
+
+      // Update Act V shiuli swirls
+      for (let i = state.shiulis.length - 1; i >= 0; i--) {
+        const sw = state.shiulis[i];
+        sw.age += dt;
+        if (sw.age >= sw.maxAge) {
+          state.shiulis.splice(i, 1);
+          continue;
+        }
+        for (const pt of sw.petals) {
+          pt.vx *= 0.97;
+          pt.vy += 24 * dt;
+          pt.x += pt.vx * dt + Math.sin(state.ambientTime * 2.4 + pt.rot) * 9 * dt;
+          pt.y += pt.vy * dt;
+          pt.rot += pt.rotVel * dt;
+        }
+      }
+
+      if (state.phase !== 'playing') return;
+
+      const prevT = state.elapsed;
+      state.elapsed += dt;
+      const t = state.elapsed;
+
+      // Background fanush spawns from Act II onward
+      if (t >= 0.75) {
+        state.lanternTimer += dt;
+        const interval = t < 5 ? 0.65 : 1.15;
+        if (state.lanternTimer >= interval && state.lanterns.length < 18) {
+          state.lanternTimer = 0;
+          spawnLantern();
+        }
+      }
+
+      // Act II trails & stardust (0s -> 4.5s)
+      if (t <= 4.6) {
+        const pos = getOrbPositions(Math.min(t, 4.5));
+        state.trailGold.push({ x: pos.gold.x, y: pos.gold.y });
+        state.trailAmber.push({ x: pos.amber.x, y: pos.amber.y });
+        if (state.trailGold.length > 36) state.trailGold.shift();
+        if (state.trailAmber.length > 36) state.trailAmber.shift();
+
+        if (Math.random() < 0.65) {
+          spawnSpark(pos.gold.x, pos.gold.y, (Math.random() - 0.5) * 18, 8 + Math.random() * 14, 0.8 + Math.random() * 0.7, 1.3, PALETTE.gold);
+          spawnSpark(pos.amber.x, pos.amber.y, (Math.random() - 0.5) * 18, 8 + Math.random() * 14, 0.8 + Math.random() * 0.7, 1.3, PALETTE.amber);
+        }
+      } else {
+        if (state.trailGold.length) state.trailGold.shift();
+        if (state.trailAmber.length) state.trailAmber.shift();
+      }
+
+      // Convergence trigger at 4.5s
+      if (prevT < 4.5 && t >= 4.5) {
+        state.mergeFlash = 1;
+        spawnBurst(layout.lotusX, layout.lotusY, 26);
+      }
+
+      // Phuljhuri golden rain drifting gently down from lotus petals
+      if (t >= 4.8) {
+        state.phuljhuriTimer += dt;
+        const rate = t < 9.2 ? 0.045 : 0.14;
+        if (state.phuljhuriTimer >= rate) {
+          state.phuljhuriTimer = 0;
+          const a = Math.random() * TAU;
+          const dist = (0.25 + Math.random() * 0.75) * layout.lotusR;
+          const sx = layout.lotusX + Math.cos(a) * dist;
+          const sy = layout.lotusY + Math.sin(a) * dist * 0.85;
+          const color = Math.random() < 0.28 ? PALETTE.shiuli : (Math.random() < 0.7 ? PALETTE.gold : PALETTE.amber);
+          spawnSpark(sx, sy, (Math.random() - 0.5) * 14, 14 + Math.random() * 24, 1.6 + Math.random() * 1.4, 1.1 + Math.random() * 1.3, color);
+        }
+      }
+
+      // Act IV sequential reveals
+      if (t >= 8.5 && !state.act4Shown[0]) {
+        state.act4Shown[0] = true;
+        lineBlessing.classList.add('visible');
+      }
+      if (t >= 9.3 && !state.act4Shown[1]) {
+        state.act4Shown[1] = true;
+        lineWish.classList.add('visible');
+      }
+      if (t >= 10.1 && !state.act4Shown[2]) {
+        state.act4Shown[2] = true;
+        lineNames.classList.add('visible');
+      }
+      if (t >= 10.9 && !state.act4Shown[3]) {
+        state.act4Shown[3] = true;
+        signature.classList.add('visible');
+      }
+
+      // Act V whisper hint
+      if (t >= 11.8 && state.hintState === 0) {
+        state.hintState = 1;
+        skyHint.classList.add('visible');
+      }
+      if (t >= 16.8 && state.hintState === 1) {
+        state.hintState = 2;
+        skyHint.classList.remove('visible');
+      }
+    }
+
+    function render() {
+      drawBackdrop();
+      drawStars();
+      drawLanterns();
+
+      if (state.phase === 'idle') {
+        drawAct1Bud();
+      } else {
+        const t = state.elapsed;
+        drawSacredAlpona(t);
+
+        if (state.trailGold.length > 1) drawOrbRibbon(state.trailGold, '255, 209, 102', '255, 244, 210');
+        if (state.trailAmber.length > 1) drawOrbRibbon(state.trailAmber, '230, 57, 70', '255, 138, 92');
+
+        if (t <= 4.55) {
+          const pos = getOrbPositions(Math.min(t, 4.5));
+          const fadeOut = t > 4.4 ? 1 - subProgress(t, 4.4, 4.55) : 1;
+          ctx.globalAlpha = fadeOut;
+          if (pos.gold.scale < pos.amber.scale) {
+            drawOrb(pos.gold.x, pos.gold.y, pos.gold.scale, PALETTE.gold, 'rgba(255, 209, 102, 0.72)');
+            drawOrb(pos.amber.x, pos.amber.y, pos.amber.scale, PALETTE.amber, 'rgba(230, 57, 70, 0.65)');
+          } else {
+            drawOrb(pos.amber.x, pos.amber.y, pos.amber.scale, PALETTE.amber, 'rgba(230, 57, 70, 0.65)');
+            drawOrb(pos.gold.x, pos.gold.y, pos.gold.scale, PALETTE.gold, 'rgba(255, 209, 102, 0.72)');
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      drawSparks();
+      drawHearts();
+      drawShiuliPetals();
+    }
+
+    function loop(now) {
+      const dt = Math.min((now - state.lastTime) / 1000, 0.05);
+      state.lastTime = now;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    // --- Interactions ---
+    function startStory() {
+      sound.unlock();
+      sound.cancelScheduled();
+      state.phase = 'playing';
+      state.elapsed = 0;
+      state.lanternTimer = 0.5;
+      state.phuljhuriTimer = 0;
+      state.act4Shown = [false, false, false, false];
+      state.hintState = 0;
+
+      tapPrompt.classList.add('hidden');
+      replayBtn.classList.remove('is-hidden');
+
+      spawnBurst(layout.budX, layout.budY, 16);
+      sound.playAct2Swell();
+      sound.scheduleAct3Arpeggio();
+    }
+
+    function resetToAct1() {
+      sound.cancelScheduled();
+      state.phase = 'idle';
+      state.elapsed = 0;
+      state.mergeFlash = 0;
+      state.trailGold = [];
+      state.trailAmber = [];
+      state.sparks = [];
+      state.hearts = [];
+      state.shiulis = [];
+      state.lanterns = [];
+      state.act4Shown = [false, false, false, false];
+      state.hintState = 0;
+
+      lineBlessing.classList.remove('visible');
+      lineWish.classList.remove('visible');
+      lineNames.classList.remove('visible');
+      signature.classList.remove('visible');
+      skyHint.classList.remove('visible');
+      tapPrompt.classList.remove('hidden');
+      replayBtn.classList.add('is-hidden');
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (state.phase === 'idle') {
+        startStory();
+        return;
+      }
+      if (state.elapsed >= 11.5) {
+        sound.unlock();
+        if (state.hintState === 1) {
+          state.hintState = 2;
+          skyHint.classList.remove('visible');
+        }
+        const x = e.clientX;
+        const y = e.clientY;
+        state.lastTapKind = (state.lastTapKind + 1) % 2;
+        if (state.lastTapKind === 1) {
+          spawnHeartConstellation(x, y);
+        } else {
+          spawnShiuliSwirl(x, y);
+        }
+        sound.playSkyTap(y / Math.max(1, layout.h));
+      }
+    });
+
+    muteBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sound.unlock();
+      const nextMuted = !sound.muted;
+      sound.setMuted(nextMuted);
+      muteBtn.classList.toggle('is-muted', nextMuted);
+      iconSoundOn.style.display = nextMuted ? 'none' : 'block';
+      iconSoundOff.style.display = nextMuted ? 'block' : 'none';
+    });
+
+    replayBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      resetToAct1();
+    });
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', resize);
+
+    resize();
+    requestAnimationFrame((now) => {
+      state.lastTime = now;
+      loop(now);
+    });
+  })();
+  </script>
+</body>
+</html>
